@@ -93,26 +93,26 @@ h1::after { content: ""; display: inline-block; width: .155em; height: .155em; m
 }
 
 /* Filters are a progressive enhancement. */
-.toolbar, .places, .views { display: flex; align-items: center; }
+.toolbar, .topics, .views { display: flex; align-items: center; }
 .toolbar {
   justify-content: space-between; gap: 24px;
   border-bottom: 1px solid #9aa9c4;
   min-height: 82px;
 }
-.places { gap: clamp(18px, 2.26vw, 36px); }
-.places button {
+.topics { gap: clamp(14px, 1.75vw, 26px); }
+.topics button {
   position: relative; height: 81px; font-weight: 600; font-size: 16px;
   white-space: nowrap; color: var(--muted);
 }
-.places button span {
+.topics button span {
   margin-left: 2px; font-size: .83em; font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-.places button[aria-pressed="true"], .places button:hover { color: var(--navy); }
-.places button[aria-pressed="true"]::after {
+.topics button[aria-pressed="true"], .topics button:hover { color: var(--navy); }
+.topics button[aria-pressed="true"]::after {
   content: ""; position: absolute; inset: auto 0 -1px; height: 4px; background: var(--orange);
 }
-.places button:focus-visible { outline-offset: -1px; }
+.topics button:focus-visible { outline-offset: -1px; }
 .views { gap: 4px; }
 .views button {
   display: grid; place-items: center;
@@ -121,7 +121,14 @@ h1::after { content: ""; display: inline-block; width: .155em; height: .155em; m
 .views button:hover { background: #f1f4fd; }
 .views button[aria-pressed="true"] { background: #e6edfb; color: var(--navy); }
 .views svg { width: 21px; height: 21px; stroke-width: 2.25; }
-.picker { display: none; }
+.picker { display: flex; align-items: center; position: relative; min-width: 0; max-width: 205px; margin-left: auto; }
+.picker svg { position: absolute; right: 0; pointer-events: none; width: 17px; }
+.picker select {
+  width: 100%; height: 44px; color: var(--navy);
+  font-size: 16px; font-weight: 600; padding-right: 24px; text-overflow: ellipsis;
+}
+.topic-picker { display: none; margin-left: 0; }
+.edition-note { color: var(--muted); margin-top: 4px; font-size: .93rem; }
 
 /* A row links straight to the original document. */
 .report {
@@ -207,19 +214,16 @@ footer a:hover { text-decoration: underline; text-underline-offset: .18em; }
 
 @media (max-width: 1100px) {
   .wrap { width: 90%; }
-  .places { gap: 1.9vw; }
-  .places button { font-size: 15px; }
+  .topics { gap: 1.5vw; }
+  .topics button { font-size: 15px; }
   .masthead::before { width: 55%; }
 }
+@media (max-width: 1140px) {
+  .topics { display: none; }
+  .topic-picker { display: flex; max-width: 320px; }
+  .toolbar { min-height: 67px; gap: 18px; }
+}
 @media (max-width: 940px) {
-  .places { display: none; }
-  .picker { display: flex; align-items: center; position: relative; max-width: calc(100% - 106px); }
-  .picker svg { position: absolute; right: 0; pointer-events: none; width: 17px; }
-  .picker select {
-    width: 100%; height: 44px; color: var(--navy);
-    font-size: 16px; font-weight: 600; padding-right: 25px; text-overflow: ellipsis;
-  }
-  .toolbar { min-height: 67px; gap: 12px; }
   [data-view="grid"]#collection { grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 5%; }
   .masthead p { max-width: 58%; }
   .masthead::before { width: 51%; }
@@ -252,6 +256,15 @@ footer a:hover { text-decoration: underline; text-underline-offset: .18em; }
 }
 @media (min-width: 510px) and (max-width: 740px) {
   .edition { flex-flow: row wrap; gap: 12px; align-items: center; }
+}
+@media (max-width: 670px) {
+  .toolbar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px;
+    padding-block: 5px;
+  }
+  .picker { margin: 0; max-width: none; }
+  .views { grid-column: 2; grid-row: 1 / span 2; }
+  .picker select { font-size: 15px; }
 }
 @media (max-width: 570px) {
   [data-view="grid"]#collection { grid-template-columns: minmax(0,1fr); padding-block: 27px 44px; gap: 38px; }
