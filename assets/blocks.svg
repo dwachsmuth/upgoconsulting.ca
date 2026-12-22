@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" fill="none">
+  <!-- Abstract street plan. Three differently oriented grids meet at a river. -->
+  <defs>
+    <pattern id="west" width="172" height="106" patternUnits="userSpaceOnUse">
+      <path fill="#213f79" d="M0 0h172v106H0z"/>
+      <path fill="#2a4d90" d="M0 0h86v35H0zM86 70h86v36H86z"/>
+      <path stroke="#5979b6" stroke-width="1.5" d="M0 35h172M0 70h172M86 0v106"/>
+      <path stroke="#5979b6" stroke-width="3.5" d="M0 106V0h172"/>
+    </pattern>
+    <pattern id="island" width="104" height="144" patternUnits="userSpaceOnUse">
+      <path fill="#254785" d="M0 0h104v144H0z"/>
+      <path fill="#32569a" d="M26 0h26v72H26zM78 72h26v72H78z"/>
+      <path stroke="#6888c8" stroke-width="1.5" d="M26 0v144M52 0v144M78 0v144M0 72h104"/>
+      <path stroke="#6888c8" stroke-width="4.5" d="M0 144V0h104"/>
+    </pattern>
+    <pattern id="east" width="164" height="126" patternUnits="userSpaceOnUse">
+      <path fill="#254177" d="M0 0h164v126H0z"/>
+      <path fill="#2f518e" d="M82 31.5h82V63H82zM0 94.5h82V126H0z"/>
+      <path stroke="#5375b0" stroke-width="1.5" d="M82 0v126M0 31.5h164M0 63h164M0 94.5h164"/>
+      <path stroke="#5375b0" stroke-width="4" d="M0 126V0h164"/>
+    </pattern>
+    <clipPath id="left"><path d="M-2-5h420L247 355H-2z"/></clipPath>
+    <clipPath id="centre">
+      <path d="M418-5H737L551 251l-23 7-14 18-38 13-58 66H246Z"/>
+    </clipPath>
+    <clipPath id="right">
+      <path d="M803-5 650 205l-21 42-69 103-4 5h289V-5Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#left)">
+    <g transform="translate(315 125) rotate(20)">
+      <path fill="url(#west)" d="M-500-450H360v830H-500z"/>
+      <path d="M-84 37h82v31h-82zM2 107h82v32H2z" fill="#4b6da6"/>
+    </g>
+    <path d="m184-5 67 187L12 341" stroke="#7693ca" stroke-width="4"/>
+  </g>
+  <g clip-path="url(#centre)">
+    <g transform="translate(450 158) rotate(36)">
+      <path fill="url(#island)" d="M-400-500H430V400H-400z"/>
+      <path d="M1-142h50v68H1zM-77 73h49v69h-49zM132-144h23v68h-23z" fill="#162f60"/>
+      <path d="M53-71h24v70H53zM79-143h23v68H79zM-76-70h23v68h-23zM1-273h24v55H1z" fill="#ff8247"/>
+      <path d="M-76-142h23v69h-23zM-51 2h24v69h-24zM2 74h23v68H2zM106-214h23v68h-23z" fill="#4c71b8"/>
+    </g>
+    <path d="M240 352 417-6M279 364 483-36" stroke="#88a7db" stroke-width="4"/>
+    <path d="M382 382 492 240l48-8L722-20" stroke="#7494c9" stroke-width="3"/>
+  </g>
+  <g clip-path="url(#right)">
+    <g transform="translate(655 260) rotate(21)">
+      <path d="M-270-450H500v700H-270z" fill="url(#east)"/>
+      <path d="M2 2h78v27H2zM84-124h80v28H84z" fill="#f4773c"/>
+      <path d="M166-124h80v60h-80zM84 33h80v29H84z" fill="#142d5c"/>
+    </g>
+    <path d="M572 365 650 255l22-40L840-12M741 386l21-80 76-44" stroke="#6689c1" stroke-width="4"/>
+  </g>
+  <g stroke="#7896c8" stroke-width="4">
+    <path d="M-54 50 228 327 465 4M417-5 245 359"/>
+    <path d="M800-6 649 201l-24 45-74 108M541 259l15-15L740-10"/>
+    <path d="m332 174 57 34 65-13L590-16"/>
+  </g>
+  <g stroke="#91acda" stroke-width="5">
+    <path d="m492 240 113 82M575 181l85 62M660 66l90 66"/>
+  </g>
+</svg>
